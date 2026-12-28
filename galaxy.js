@@ -184,7 +184,7 @@
     stage.hidden = controls.hidden = note.hidden = !model;
     tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String((i === 1) === model)));
     if (!model) { dispatchEvent(new Event('resize')); return; }
-    if (ready) start(); else source.decode().then(() => { if (!ready) build(source); if (showing) start(); });
+    if (ready) start(); else source.decode().then(() => { if (!ready) build(source); if (showing) start(); }).catch(() => show(false));
   }
   function start() {
     if (looping) return;
@@ -195,5 +195,5 @@
   source.src = 'images/pinwheel-galaxy.jpg';
   photo.before(picker);
   photoControls.after(stage, controls, note);
-  show(false);
+  show(true);   // open on the model
 })();
