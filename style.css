@@ -68,7 +68,15 @@ dl { margin: 2rem 0 0; }
 dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .6rem 0; border-top: 1px solid #2a2f45; }
 dt { color: #a9afc4; }
 dd { margin: 0; }
-.others { margin-top: 4rem; }
+.unknown { margin-top: clamp(3.5rem, 8vw, 5.5rem); background: #05060c; }
+.unknown h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.unknown .muted { margin-top: .5rem; }
+.questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2rem; }
+.questions h3 { margin: 0 0 .75rem; font: 400 1.375rem/1.25 Georgia, "Times New Roman", serif; text-wrap: balance; }
+.questions p { color: #c9cedf; }
+.questions .source { margin-top: .75rem; font-size: .875rem; color: #a9afc4; }
+@media (max-width: 56rem) { .questions { grid-template-columns: minmax(0, 36rem); gap: 2rem; } }
+.others { margin-top: 1rem; }
 .others a { margin-left: 1rem; }
 
 @media (max-width: 64rem) { .objects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
