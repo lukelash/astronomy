@@ -4,19 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astronomy</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b1020; color: #e8ebf5; font-family: system-ui, sans-serif; }
-  main { padding: 2rem; max-width: 32rem; }
-  h1 { font-size: 2.5rem; margin: 0 0 .5rem; }
-  p { color: #aeb6d0; line-height: 1.6; margin: 0 0 1rem; }
-  a { color: #9dbbff; }
-</style>
+<meta name="description" content="A guide to Neptune, the Crab Nebula and the Pinwheel Galaxy.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<header class="intro">
   <h1>Astronomy</h1>
-  <p>This project is just getting started. Check back later.</p>
-  <a href="https://github.com/lukelash/astronomy">View the repository on GitHub</a>
+  <p>Three objects, each much farther away than the last. Choose one to explore.</p>
+</header>
+<main>
+  <ul class="objects">
+    <li><a href="neptune.html">
+      <img class="disc" src="images/neptune.jpg" width="1000" height="1000" alt="">
+      <h2>Neptune</h2>
+      <p>The most distant planet. Its light takes about four hours to reach us.</p>
+    </a></li>
+    <li><a href="crab-nebula.html">
+      <img class="fade" src="images/crab-nebula.jpg" width="1280" height="1280" alt="">
+      <h2>Crab Nebula</h2>
+      <p>The wreckage of an exploded star. Its light takes about 6,500 years to reach us.</p>
+    </a></li>
+    <li><a href="pinwheel-galaxy.html">
+      <img class="fade" src="images/pinwheel-galaxy.jpg" width="1280" height="1001" alt="">
+      <h2>Pinwheel Galaxy</h2>
+      <p>A spiral galaxy seen face-on. Its light takes about 21 million years to reach us.</p>
+    </a></li>
+  </ul>
 </main>
+<footer>Photos from NASA and ESA. Full credits are on each page. <a href="https://github.com/lukelash/astronomy">Source on GitHub</a></footer>
 </body>
 </html>
