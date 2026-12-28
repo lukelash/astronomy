@@ -2,7 +2,7 @@
 (() => {
   const stage = document.querySelector('[data-zoom]');
   const img = stage.querySelector('img');
-  const MAX = 6;
+  const MAX = +stage.dataset.maxZoom || 6;
   let scale = 1, x = 0, y = 0, loaded = false;
   const points = new Map();
 

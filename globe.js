@@ -1,4 +1,4 @@
-// Turns a planet photo into a globe you can spin. Without WebGL the photo stays.
+// Adds a globe you can spin to a planet page. Without WebGL only the photo shows.
 (() => {
   const PLANETS = {
     neptune: {
@@ -16,8 +16,10 @@
       saturation: 1.1, gain: .88, tint: [0, 0, 0],
     },
   };
-  const stage = document.querySelector('[data-globe]');
-  const planet = PLANETS[stage.dataset.globe];
+  const photo = document.querySelector('[data-globe]');
+  const planet = PLANETS[photo.dataset.globe];
+  const stage = document.createElement('div');
+  stage.className = 'stage model';
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true });
   if (!gl) return;
@@ -97,7 +99,7 @@
 
   const START = planet.start;
   let { yaw, pitch } = START;
-  let velocity = 0, dragging = null, last = 0;
+  let velocity = 0, dragging = null, last = 0, showing = false, ready = false, looping = false;
   let spinning = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function draw() {
@@ -111,6 +113,7 @@
     stage.dataset.pitch = pitch.toFixed(3);
   }
   function frame(now) {
+    if (!showing) { looping = false; return; }
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
     if (!dragging) {
@@ -119,6 +122,11 @@
     }
     draw();
     requestAnimationFrame(frame);
+  }
+  function start() {
+    if (looping || !ready) return;
+    looping = true;
+    requestAnimationFrame(t => { last = t; frame(t); });
   }
   function turn(dx, dy) {
     yaw += dx;
@@ -165,6 +173,13 @@
   controls.className = 'controls';
   controls.append(pause, reset, hint);
 
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', `Globe of ${planet.name}. Use the arrow keys to turn it.`);
+  stage.append(canvas);
+  const show = addModelView({ photo, model: [stage, controls], onShow(on) { showing = on; if (on) start(); } });
+  show(true);   // open on the globe
+
   const load = src => new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
@@ -186,11 +201,7 @@
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     }
-    canvas.tabIndex = 0;
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `Globe of ${planet.name}. Use the arrow keys to turn it.`);
-    stage.replaceChildren(canvas);
-    stage.after(controls);
-    requestAnimationFrame(t => { last = t; frame(t); });
-  }).catch(() => {});   // keep the photo
+    ready = true;
+    if (showing) start();
+  }).catch(() => show(false));
 })();

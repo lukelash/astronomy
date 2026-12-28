@@ -46,7 +46,6 @@
 
   const photo = document.querySelector('[data-model]');
   const model = MODELS[photo.dataset.model];
-  const photoControls = photo.nextElementSibling;
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { alpha: false });
   if (!gl) return;
@@ -215,26 +214,17 @@
     if (step) { e.preventDefault(); spin += step[0]; setTilt(tilt + step[1]); }
   });
 
-  const tabs = ['Photo', '3D model'].map((text, i) => make('button', { type: 'button', textContent: text, onclick: () => show(i === 1) }));
-  const picker = make('div', { className: 'controls picker' }, ...tabs);
-  picker.setAttribute('role', 'group');
-  picker.setAttribute('aria-label', 'Choose a view');
-  function show(on) {
+  const source = new Image();
+  source.src = photo.querySelector('img').getAttribute('src');
+  const show = addModelView({ photo, model: [stage, controls, note], onShow(on) {
     showing = on;
-    photo.hidden = photoControls.hidden = on;
-    stage.hidden = controls.hidden = note.hidden = !on;
-    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String((i === 1) === on)));
-    if (!on) { dispatchEvent(new Event('resize')); return; }
+    if (!on) return;
     if (ready) start(); else source.decode().then(() => { if (!ready) build(source); if (showing) start(); }).catch(() => show(false));
-  }
+  } });
   function start() {
     if (looping) return;
     looping = true;
     requestAnimationFrame(t => { last = t; frame(t); });
   }
-  const source = new Image();
-  source.src = photo.querySelector('img').getAttribute('src');
-  photo.before(picker);
-  photoControls.after(stage, controls, note);
   show(true);   // open on the model
 })();
