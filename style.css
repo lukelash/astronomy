@@ -50,11 +50,17 @@ figcaption { margin-top: 1rem; }
 .stage[data-zoom] img { transform-origin: 0 0; }
 .stage.zoomed { cursor: grab; touch-action: none; }
 .stage.zoomed img { -webkit-mask-image: none; mask-image: none; }
+[hidden] { display: none !important; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; font-size: .9375rem; color: #a9afc4; }
 .controls span { margin-left: .5rem; background: #05060c; }
 .controls button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid #4a5070; border-radius: 6px; background: #10131f; color: #eceef6; font: inherit; cursor: pointer; }
 .controls button:hover:not(:disabled) { border-color: #f3c98b; }
 .controls button:focus-visible { outline: 2px solid #f3c98b; outline-offset: 2px; }
+.picker { margin: 0 0 1rem; }
+.picker button[aria-pressed="true"] { background: #f3c98b; border-color: #f3c98b; color: #05060c; }
+.tilt { display: flex; align-items: center; gap: .75rem; margin-left: .5rem; min-height: 2.75rem; background: #05060c; }
+.tilt input { width: 9rem; accent-color: #f3c98b; }
+.note { margin-top: 1rem; font-size: .9375rem; color: #c9cedf; background: #05060c; }
 .controls button:disabled { opacity: .45; cursor: default; }
 .text p { margin-top: 1.25rem; max-width: 36rem; }
 .text .muted { margin-top: .5rem; }

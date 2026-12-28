@@ -88,6 +88,7 @@
   });
   let width = stage.clientWidth;
   addEventListener('resize', () => {
+    if (!stage.clientWidth) return;   // hidden while another view is open
     const ratio = stage.clientWidth / width;
     width = stage.clientWidth; x *= ratio; y *= ratio; apply();
   });
