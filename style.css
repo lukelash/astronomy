@@ -42,6 +42,20 @@ footer { padding: 3rem 0 2rem; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: auto; }
 figcaption { margin-top: 1rem; }
+.stage { overflow: hidden; border-radius: 4px; user-select: none; -webkit-user-select: none; }
+.stage:focus-visible, .stage canvas:focus-visible { outline: 2px solid #f3c98b; outline-offset: -2px; }
+.stage canvas { display: block; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+.stage canvas:active, .stage.zoomed:active { cursor: grabbing; }
+.stage[data-zoom] { cursor: zoom-in; touch-action: pan-x pan-y; }
+.stage[data-zoom] img { transform-origin: 0 0; }
+.stage.zoomed { cursor: grab; touch-action: none; }
+.stage.zoomed img { -webkit-mask-image: none; mask-image: none; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; font-size: .9375rem; color: #a9afc4; }
+.controls span { margin-left: .5rem; background: #05060c; }
+.controls button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid #4a5070; border-radius: 6px; background: #10131f; color: #eceef6; font: inherit; cursor: pointer; }
+.controls button:hover:not(:disabled) { border-color: #f3c98b; }
+.controls button:focus-visible { outline: 2px solid #f3c98b; outline-offset: 2px; }
+.controls button:disabled { opacity: .45; cursor: default; }
 .text p { margin-top: 1.25rem; max-width: 36rem; }
 .text .muted { margin-top: .5rem; }
 dl { margin: 2rem 0 0; }
